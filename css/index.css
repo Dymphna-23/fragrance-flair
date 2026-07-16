@@ -1,0 +1,495 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: rgb(6, 6, 26);
+    color: white;
+    width: 100%;
+    height: 100vh;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+/* nav */
+nav{
+    width: 100%;
+    height: 100px;
+    background-color: blueviolet;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem;
+    position: fixed;
+}
+
+nav .logo{
+    font-size: 1.2rem;
+    align-items: center;
+
+}
+
+nav.nav-link{
+    align-items: center;
+    display: flex;
+}
+
+.nav-link a{
+    text-decoration: none;
+    color: white;
+    padding: 0.5rem ;
+}
+
+.nav-link a:hover{
+    color:navy;
+}
+
+
+/* end of nav section */
+
+/* hero section */
+.hero{
+    width: 100%;
+    height: 500PX;
+    background-image: url("../img/ff\ logo\ dark\ mode.jpg");
+    background-size: cover;
+    background-position: center;
+}
+.hero-content{
+    text-align: center;
+    padding-top: 12rem;
+    font-family: 'Times New Roman', Times, serif;
+}
+.hero-content h1{
+    font-weight: 300;
+    font-size: 3rem;
+}
+.hero-content p{
+font-size: 3rem;
+}
+.hero-content button{
+    font-size: 1rem;
+    cursor: pointer;
+     border: none;
+    border-radius: 6px;
+}
+
+.hero-content button a{
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 500;
+
+}
+
+.hero-content button:hover{
+    background-color: blueviolet;
+}
+
+.hero-content button a:hover{
+    color: aliceblue;
+}
+/* end of hero section */
+
+/* main prooduct section */
+.brand-product{
+    padding-top: 2rem;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.brand-product h2{
+    margin-bottom: 3rem;
+    font-size: 40px;
+}
+
+.product-content{
+    width: 90%;
+    height: 150px;
+    font-weight: 300;
+    text-align: center;
+    padding-left: 8rem;
+}
+.product-content h3{
+    font-size: 30px;
+    text-align: center;
+}
+
+.product-content p{
+    font-size:22px;
+}
+
+.product-image{
+    height: 600px;
+    width: 80%;
+    margin-left: 8rem;
+    margin-bottom: 1rem;
+}
+/* end of main product */
+
+/* landing section */
+.landing-section-h2{
+    margin-top: 3rem;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: 700;
+    font-size: 30px;
+}
+
+.landing-section{
+    width: 100%;
+    height: 450px;
+    margin-top: 1rem;
+    display: flex;
+}
+.landing-image{
+    height: 400px;
+    width: 50%;
+    margin-left: 2rem;
+    margin-top: 2rem;
+    border-radius: 35px;
+    margin-top: 0.6rem;
+}
+
+.landing-content{ 
+width: 40%;
+height: 100px;
+margin-left: 4rem;
+margin-top: 8rem;
+text-align: center;
+}
+
+.landing-content h3{
+    font-size: 35px;
+}
+
+.landing-content p{
+    margin-top: 1rem;
+    font-weight: 100;
+    font-size: 20px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.landing-content button{
+    height: 50px;
+    width: 120px;
+    background-color:  rgb(19, 19, 122);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 0.8rem;
+    margin-left: 2rem;
+}
+.landing-content button a{
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: white;
+} 
+
+.landing-content button:hover{
+   background-color: blueviolet;
+}
+/*end of landing section*/
+
+/* card section */
+.card-section{
+    width: 100%;
+    height: 300px;
+    margin: 20px auto;
+    align-items: center;
+    
+}
+
+.card-content{
+    display: flex;
+    justify-content: space-between;
+}
+
+.card-content h3{
+    font-weight: 900;
+    font-size: 40px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: white;
+    padding: 5px;
+}
+
+.card-content a{
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: white;
+    cursor: pointer;
+    padding-top: 1.5rem;
+    padding-right: 1.5rem;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.card-content a:hover{
+    color: blueviolet;
+}
+.image-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.image-grid img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    transition: all 0.5s ease;
+}
+
+.image-grid img:hover{
+    color: white;
+    box-shadow: 0 30px 30px blueviolet;
+}
+/* end of card section */
+
+/* our services */
+.header{
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 60px;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 30rem;
+}
+
+.our-services{
+    width: 100%;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 50px 5%;
+}
+
+.service-content{
+    height: 100px;
+    width: 50%;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size:37px;
+    font-weight: 200;
+    margin-left: 1rem;
+    flex: 1;
+
+}
+
+.service-image{
+    height: 400px;
+    width: 50%;
+    margin-top: 10rem;
+    margin-left: 10rem;
+    flex: 1;
+}
+
+.service-image img{
+max-width: 100%;
+border-radius: 10px;
+}
+
+/* positioning */
+.position{
+    height: 400px;
+    width: 100vw;
+    position: relative;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    margin-top: 7rem;
+    overflow: hidden;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+}
+
+.section, div{
+    padding: 0;
+}
+
+.position-video{
+    position: absolute;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+    z-index: -2;
+    height: 100vw;
+    width: 100%;
+}
+
+.overlay{
+    position: absolute;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1; 
+    inset: 0;
+}
+
+.sign-up{
+    text-align: center;
+    /* padding-top: 4rem; */
+}
+
+.sign-up h3{
+font-size: 30px;
+padding-top: 5rem;
+}
+
+.sign-up p{
+    font-size: 25px;
+    padding-top: 1rem;
+}
+
+.form-group {
+  padding-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px; 
+  font-size: 20px;
+  margin-left: 18rem;
+}
+
+.form-group label {
+  width: 120px; 
+}
+
+.form-group input {
+ background: rgba(0, 0, 0, 0.5);
+ color: white;
+ width: 25%;
+ margin-left: 10px;
+ padding: 5px;
+}
+/* end of positioning */
+
+/* footer */
+footer{
+    width: 100%;
+    height: auto;
+    background-color: blueviolet;
+    margin-top: 5rem;
+    color: white;
+}
+
+.footer-logo{
+    text-align: center;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-weight: 900;
+    font-size: 3rem;
+}
+.flex{
+    display: flex;
+    justify-content: space-between;
+    padding: 0 5%;
+}
+
+.brand h3{
+    color: rgb(1, 1, 33);
+    font-size: 2rem;
+    padding-left: 1rem;
+}
+
+.brand ul a{
+    color: white;
+    text-decoration: none;
+}
+
+.brand ul{
+    list-style: none;
+}
+
+.brand ul a:hover{
+    color: #000;
+}
+
+.questions h3{
+    color: rgb(1, 1, 33);
+    font-size: 2rem;
+    padding-left: 1rem;
+}
+
+.questions ul{
+    list-style: none;
+}
+
+.questions ul a{
+    text-decoration: none;
+    color: white;
+}
+
+.questions ul a:hover{
+    color: #000;
+}
+
+.useful-links h3{
+    color: rgb(1, 1, 33);
+    font-size: 2rem;
+    padding-left: 1rem;
+}
+
+.useful-links ul{
+    list-style: none;
+}
+
+.useful-links a{
+    text-decoration: none;
+    color: white;
+}
+
+.useful-links ul a{
+    text-decoration: none;
+    color: white;
+}
+
+.useful-links a:hover{
+    color: #000;
+}
+
+.connect-with-us h3{
+    color: rgb(1, 1, 33);
+    font-size: 2rem;
+    padding-left: 1rem;
+}
+
+.connect-with-us ul{
+    list-style: none;
+}
+
+.connect-with-us ul a{
+    text-decoration: none;
+    color: white;
+}
+
+.connect-with-us ul a:hover{
+    color: #000;
+}
+
+.footer-icons{
+margin-left: 52rem;
+padding-bottom: 10rem;
+font-size: 20px;
+}
+
+.branding{
+    padding-top: 10rem;
+    text-align: center;
+    color:  white;
+}
+
+.branding a{
+    text-decoration: none;
+    color:  white;
+}
+
+/* assignmet */
+/* media query */ 
+/* phone view */
+@media screen and (max-width: 1400px){
+    
+}
+
+/* tablet viwe */
+@media (min-width: 601px)and(max-width:1024){
+    
+}
