@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17101d">
+  <title>Checkout | Fragrance Flair</title>
+  <link rel="icon" href="img/ff logo white mode.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+</head>
+<body data-page="checkout">
+  <!-- The shared storefront header and footer are added by the main layout script. -->
+  <div id="site-header"></div>
+  <main>
+    <!-- Checkout explains the delivery and payment steps and keeps the saved bag visible. -->
+    <section class="section-wrap checkout-section">
+      <p class="eyebrow">ALMOST YOURS</p>
+      <h1>Delivery & <em>payment.</em></h1>
+      <p class="cart-intro">Sign in first, then confirm where your fragrance should go and review your order.</p>
+      <div class="checkout-steps" aria-label="Checkout steps">
+        <span class="is-current"><b>1</b> Account</span><span><b>2</b> Delivery</span><span><b>3</b> Payment</span>
+      </div>
+      <div class="checkout-layout">
+        <div class="checkout-main">
+          <!-- Authentication is required before delivery details or payment can be submitted. -->
+          <section class="checkout-panel checkout-auth-gate" id="checkout-auth-gate" aria-labelledby="checkout-account-title">
+            <span class="checkout-panel-icon"><i class="ri-shield-user-line" aria-hidden="true"></i></span>
+            <div><p class="eyebrow">ACCOUNT REQUIRED</p><h2 id="checkout-account-title">Sign in to continue</h2>
+              <p>To protect your order and delivery details, checkout is available to signed-in customers. Your bag will stay saved while you sign in or register.</p>
+              <div class="checkout-actions"><a class="button button-dark" href="register.html?next=checkout.html">Register / sign in <i class="ri-arrow-right-line" aria-hidden="true"></i></a><a class="text-link" href="cart.html">Back to your bag</a></div>
+            </div>
+          </section>
+
+          <!-- Delivery fields show what checkout will collect; account and server support are not live yet. -->
+          <section class="checkout-panel checkout-preview-panel" aria-labelledby="delivery-title">
+            <div class="checkout-panel-heading"><span class="checkout-step-number">2</span><div><h2 id="delivery-title">Delivery details</h2><p>Recipient and destination for your order.</p></div></div>
+            <form class="checkout-form" id="delivery-form">
+              <input type="hidden" name="csrf_token">
+              <fieldset class="checkout-fieldset" id="checkout-fieldset" disabled>
+              <label class="form-field checkout-saved-address" id="saved-address-wrap" hidden><span>Use a saved address</span><select id="saved-address-select"><option value="">Enter a new delivery address</option></select></label>
+              <div class="checkout-fields">
+                <label class="form-field"><span>Recipient name</span><input name="recipient_name" autocomplete="name" required maxlength="190" placeholder="Full name"></label>
+                <label class="form-field"><span>Phone number</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="32" placeholder="e.g. 0813 702 4291"></label>
+                <label class="form-field checkout-field-wide"><span>Street address</span><input name="address_line1" autocomplete="address-line1" required maxlength="255" placeholder="House number and street"></label>
+                <label class="form-field"><span>Apartment / landmark <small>(optional)</small></span><input name="address_line2" autocomplete="address-line2" maxlength="255" placeholder="Estate, floor, nearby landmark"></label>
+                <label class="form-field"><span>City</span><input name="city" autocomplete="address-level2" required maxlength="100" placeholder="City or town"></label>
+                <label class="form-field"><span>State</span><input name="state_region" autocomplete="address-level1" required maxlength="100" placeholder="State"></label>
+                <label class="form-field checkout-field-wide"><span>Delivery instructions <small>(optional)</small></span><textarea name="delivery_instructions" rows="3" maxlength="500" placeholder="Helpful directions for the rider"></textarea></label>
+              </div>
+              <div class="checkout-auth-note"><i class="ri-lock-line" aria-hidden="true"></i> Your delivery contact and address will be stored with your profile and copied into this order.</div>
+              <button class="button button-dark checkout-place-order" type="submit">Save delivery details &amp; place order <i class="ri-arrow-right-line" aria-hidden="true"></i></button>
+              </fieldset>
+            </form>
+          </section>
+
+          <!-- Payment choices are preview-only until a payment provider and customer backend are configured. -->
+          <section class="checkout-panel" aria-labelledby="payment-title">
+            <div class="checkout-panel-heading"><span class="checkout-step-number">3</span><div><h2 id="payment-title">Payment method</h2><p>Choose how you would like to pay.</p></div></div>
+            <label class="payment-option is-unavailable"><input type="radio" name="payment_method" value="card" disabled><span class="payment-option-icon"><i class="ri-bank-card-line" aria-hidden="true"></i></span><span><strong>Card or bank payment</strong><small>Secure online payment gateway — setup pending</small></span><span class="payment-soon">Coming soon</span></label>
+            <p class="payment-preview-note">Payments are not active yet. No card or bank details are collected on this page.</p>
+          </section>
+        </div>
+
+        <!-- A bag summary keeps products and the known subtotal visible during checkout. -->
+        <aside class="checkout-summary" id="checkout-summary" aria-label="Order summary"></aside>
+      </div>
+      <p class="shop-note checkout-status" id="checkout-status" role="status">Sign in to unlock delivery details. Order totals are recalculated by PHP from the server price lists; delivery fees and payment processing are not configured yet.</p>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

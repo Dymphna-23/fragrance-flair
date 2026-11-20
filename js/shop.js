@@ -1,5 +1,6 @@
 // Filter the catalogue, route product selections to detail pages, and keep the bag in this browser.
 (() => {
+  const init = () => {
   const grid = document.querySelector('#perfume-grid');
   if (!grid || !Array.isArray(window.finePerfumes)) return;
   const search = document.querySelector('#perfume-search');
@@ -7,9 +8,10 @@
   const suggestions = document.querySelector('#search-suggestions');
   const naira = value => `₦${Number(value).toLocaleString('en-NG')}`;
   const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-  const url = product => `perfumes/${encodeURIComponent(product.slug)}.html`;
+  const url = product => product.url || `perfumes/${encodeURIComponent(product.slug)}.html`;
   // A search from the navbar arrives as a query string so the catalogue opens on matching items.
   search.value = new URLSearchParams(window.location.search).get('search') || '';
+  // Rebuild visible product cards, prices and search suggestions from the current query.
   function render() {
     const term = search.value.trim().toLocaleLowerCase();
     const products = window.finePerfumes.filter(product => product.name.toLocaleLowerCase().includes(term));
@@ -51,15 +53,19 @@
     try { cart = JSON.parse(localStorage.getItem('ff-cart') || '[]'); } catch { cart = []; }
     const existing = cart.find(item => item.name === product.name);
     if (existing) existing.quantity += 1;
-    else cart.push({name: product.name, price: Number(product.price), image: product.image, url: url(product), quantity: 1});
+    else cart.push({slug: product.slug, name: product.name, price: Number(product.price), image: product.image, url: url(product), quantity: 1, category: 'fine-perfumes'});
     localStorage.setItem('ff-cart', JSON.stringify(cart));
     window.updateCartCount?.();
     button.innerHTML = '<i class="ri-check-line" aria-hidden="true"></i> Added';
-    window.setTimeout// Filter the catalogue, route product selections to detail pages, and keep the bag in this browser.
-(() => { button.innerHTML = '<i class="ri-shopping-bag-line" aria-hidden="true"></i> Add to bag'; }, 1100);
+    // Reset the button label after briefly confirming the add-to-bag action.
+    window.setTimeout(() => { button.innerHTML = '<i class="ri-shopping-bag-line" aria-hidden="true"></i> Add to bag'; }, 1100);
   });
   render();
+  };
+  if (window.ffFineCatalogReady) window.ffFineCatalogReady.then(init); else init();
 })();
+
+
 
 
 

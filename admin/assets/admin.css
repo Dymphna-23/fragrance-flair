@@ -1,0 +1,12 @@
+/* Admin screens use a compact Bootstrap shell with the Fragrance Flair plum palette. */
+:root{--admin-plum:#24152d;--admin-violet:#8e5a9d;--admin-paper:#f7f2ec}
+body{min-height:100vh;background:var(--admin-paper);color:#211629}
+.admin-login-page{display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 10% 8%,#ead9ef,transparent 28%),var(--admin-paper)}
+.admin-login-card{width:min(100%,440px);padding:36px;background:#fff;border:1px solid #e8dfe8;border-radius:18px;box-shadow:0 20px 60px #21162918}
+.admin-wordmark{color:#fff;text-decoration:none;font-size:.9rem;letter-spacing:.11em}.admin-wordmark strong{font-weight:800}.admin-wordmark span{margin-left:8px;color:#d7b9df;font-size:.7rem}
+.admin-login-card .admin-wordmark{display:inline-block;margin-bottom:30px;color:var(--admin-plum)}
+.admin-kicker{color:var(--admin-violet);font-size:.68rem;font-weight:800;letter-spacing:.15em}
+.admin-login-card h1{margin:4px 0 8px;font:600 2.2rem/1.15 Georgia,serif;color:var(--admin-plum)}
+.admin-login-card .form-control{min-height:45px;border-color:#dcd2df}.admin-login-card .form-control:focus{border-color:var(--admin-violet);box-shadow:0 0 0 .2rem #8e5a9d24}.admin-login-card .btn-dark{min-height:46px;background:var(--admin-plum)}
+.admin-login-note{margin:20px 0 0;color:#746a78;font-size:.75rem;line-height:1.55}
+.admin-topbar{background:var(--admin-plum);min-height:68px}.metric-card,.admin-dashboard-page .card{border-color:#e8dfe8;box-shadow:0 4px 16px #21162908}.metric-card .card-body{padding:22px}.metric-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#f3eaf5;color:var(--admin-violet);font-size:1.15rem}.admin-dashboard-page .list-group-item{background:transparent}

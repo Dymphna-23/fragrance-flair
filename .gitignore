@@ -1,0 +1,4 @@
+backend/config/database.local.php
+backend/runtime/sessions/*
+!backend/runtime/sessions/.gitkeep
+

@@ -1,3 +1,4 @@
+// Shared layout behavior: header/footer, responsive navigation, search, forms, and bag count.
 const page = document.body.dataset.page || 'home';
 const root = document.body.dataset.root || '';
 
@@ -31,7 +32,7 @@ if (headerHost) {
           <a href="${root}products.html" data-nav="products">Our Scents</a>
 
           <a href="${root}services.html" data-nav="services">What We Offer</a>
-          <a href="${root}login.html" data-nav="login">Sign in</a>
+          
           <a href="${root}register.html" data-nav="register">Register</a>
           <a class="nav-cart" href="${root}cart.html" data-nav="cart">Bag <span data-cart-count>0</span></a>
           <a class="nav-contact" href="${root}contact.html" data-nav="contact">Contact Us <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
@@ -39,6 +40,19 @@ if (headerHost) {
       </nav>
     </header>`;
   headerHost.querySelector(`[data-nav="${page}"]`)?.setAttribute('aria-current', 'page');
+
+  // Signed-in customers get a profile link in place of the registration shortcut.
+  fetch(`${root}backend/customer/session.php`, {credentials: 'same-origin', cache: 'no-store'})
+    .then(response => response.json())
+    .then(session => {
+      const accountLink = headerHost.querySelector('[data-nav="register"]');
+      if (!session.authenticated || !accountLink) return;
+      accountLink.href = `${root}profile.html`;
+      accountLink.textContent = 'My Account';
+      accountLink.dataset.nav = 'profile';
+      if (page === 'profile') accountLink.setAttribute('aria-current', 'page');
+    })
+    .catch(() => { /* Guests retain the Register link when PHP is unavailable. */ });
 }
 
 if (footerHost) {
@@ -128,6 +142,8 @@ function updateCartCount() {
 }
 updateCartCount();
 window.addEventListener('storage', updateCartCount);
+
+
 
 
 

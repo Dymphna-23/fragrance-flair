@@ -1,4 +1,4 @@
-// Product information and local image filenames for bakhoor, oils and accessories.
+// Product information and availability for bakhoor, oils and accessories.
 window.ritualProducts = [
   {
     "name": "Sandal Oud",
@@ -8,7 +8,8 @@ window.ritualProducts = [
     "image": "img/sandal oud.jpg",
     "imageNote": "",
     "sourceImageUrl": "",
-    "sourcePage": ""
+    "sourcePage": "",
+    "availability": "available"
   },
   {
     "name": "Halut 2",
@@ -18,7 +19,8 @@ window.ritualProducts = [
     "image": "",
     "imageNote": "",
     "sourceImageUrl": "",
-    "sourcePage": ""
+    "sourcePage": "",
+    "availability": "available"
   },
   {
     "name": "Juri",
@@ -28,7 +30,8 @@ window.ritualProducts = [
     "image": "img/jury.jpg",
     "imageNote": "",
     "sourceImageUrl": "",
-    "sourcePage": ""
+    "sourcePage": "",
+    "availability": "available"
   },
   {
     "name": "Bury",
@@ -38,7 +41,8 @@ window.ritualProducts = [
     "image": "img/bury.jpg",
     "imageNote": "",
     "sourceImageUrl": "",
-    "sourcePage": ""
+    "sourcePage": "",
+    "availability": "available"
   },
   {
     "name": "Fitri",
@@ -48,7 +52,8 @@ window.ritualProducts = [
     "image": "img/fitri.jpg",
     "imageNote": "",
     "sourceImageUrl": "",
-    "sourcePage": ""
+    "sourcePage": "",
+    "availability": "available"
   },
   {
     "name": "Red Tobacco",
@@ -58,7 +63,8 @@ window.ritualProducts = [
     "image": "img/red-tobacco.jpg",
     "imageNote": "",
     "sourceImageUrl": "",
-    "sourcePage": ""
+    "sourcePage": "",
+    "availability": "available"
   },
   {
     "name": "Maracuja Musk",
@@ -68,7 +74,8 @@ window.ritualProducts = [
     "image": "img/musk-maracuja.jpg",
     "imageNote": "",
     "sourceImageUrl": "",
-    "sourcePage": ""
+    "sourcePage": "",
+    "availability": "available"
   },
   {
     "name": "Clay burner",
@@ -78,7 +85,8 @@ window.ritualProducts = [
     "image": "img/clay-burner.jpeg",
     "imageNote": "",
     "sourceImageUrl": "",
-    "sourcePage": ""
+    "sourcePage": "",
+    "availability": "available"
   },
   {
     "name": "Ceramic Burner",
@@ -88,7 +96,8 @@ window.ritualProducts = [
     "image": "img/ceramic burner.jpeg",
     "imageNote": "",
     "sourceImageUrl": "",
-    "sourcePage": ""
+    "sourcePage": "",
+    "availability": "available"
   },
   {
     "name": "Charcoal",
@@ -98,7 +107,8 @@ window.ritualProducts = [
     "image": "img/charcoal.jpg",
     "imageNote": "",
     "sourceImageUrl": "",
-    "sourcePage": ""
+    "sourcePage": "",
+    "availability": "available"
   },
   {
     "name": "Gas lighter",
@@ -108,7 +118,19 @@ window.ritualProducts = [
     "image": "img/gas-lighter.jpeg",
     "imageNote": "",
     "sourceImageUrl": "",
-    "sourcePage": ""
+    "sourcePage": "",
+    "availability": "available"
   }
 ];
+
+// Replace the committed fallback catalog with live database products when served through PHP.
+window.ffRitualCatalogReady = (async () => {
+  try {
+    const root = document.body.dataset.root || '';
+    const response = await fetch(`${root}backend/api/products.php`, {cache: 'no-store'});
+    if (!response.ok) return;
+    const result = await response.json();
+    if (result.ok && Array.isArray(result.products)) window.ritualProducts = result.products;
+  } catch { /* Keep the committed catalog for static preview/offline viewing. */ }
+})();
 

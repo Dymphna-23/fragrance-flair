@@ -1,0 +1,8 @@
+<?php
+// Copy this file to database.local.php and fill in the credentials for your own environment.
+return [
+    'host' => 'localhost',
+    'database' => 'your_infinityfree_database_name',
+    'username' => 'your_database_username',
+    'password' => 'your_database_password',
+];

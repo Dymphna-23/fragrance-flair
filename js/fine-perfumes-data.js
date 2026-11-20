@@ -1,3 +1,5 @@
+// Fine-perfume catalog records: slug, name, price, image, and short scent description.
+// Product detail pages and search cards read from this shared array.
 window.finePerfumes = [
   {
     "name": "PHILOS MESSENGER",
@@ -840,4 +842,16 @@ window.finePerfumes = [
     "sourceName": "FAYORA"
   }
 ];
+
+// Replace the committed fallback catalog with live database products when served through PHP.
+window.ffFineCatalogReady = (async () => {
+  try {
+    const root = document.body.dataset.root || '';
+    const response = await fetch(`${root}backend/api/products.php?category=fine-perfumes`, {cache: 'no-store'});
+    if (!response.ok) return;
+    const result = await response.json();
+    if (result.ok && Array.isArray(result.products)) window.finePerfumes = result.products;
+  } catch { /* Keep the committed catalog for static preview/offline viewing. */ }
+})();
+
 
