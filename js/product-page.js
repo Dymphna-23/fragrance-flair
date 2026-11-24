@@ -48,7 +48,12 @@
   const cards = recommendations.map((item, index) => `<article class="recommended-card" data-aos="fade-up" data-aos-delay="${index * 70}"><a class="recommended-image${item.image ? '' : ' perfume-image-placeholder'}" href="${esc(productUrl(item))}">${item.image ? `<img src="${root}${esc(item.image)}" alt="${esc(item.imageAlt || item.name)}" loading="lazy">` : '<span>Photo coming soon</span>'}</a><div class="recommended-copy"><h3><a href="${esc(productUrl(item))}">${esc(item.name)}</a></h3><p class="perfume-price">${naira(item.price)}</p><p class="recommended-description">${esc(item.description)}</p><a class="text-link" href="${esc(productUrl(item))}">View perfume</a><button class="button button-dark recommended-add" type="button" data-recommend-product="${esc(item.name)}"><i class="ri-shopping-bag-line" aria-hidden="true"></i> Add to bag</button></div></article>`).join('');
   // Append the related-products section after the main perfume details.
   host.insertAdjacentHTML('beforeend', `<section class="recommended-section" aria-labelledby="recommended-heading"><div class="recommended-heading"><p class="eyebrow">FIND YOUR NEXT FAVOURITE</p><h2 id="recommended-heading">You may also <em>like.</em></h2><p>More scents with a similar feel to ${esc(product.name)}.</p></div><div class="recommended-grid">${cards}</div><p class="recommended-message" aria-live="polite"></p></section>`);
-  window.refreshAos?.();
+  if (typeof window.refreshAos === 'function') {
+    window.refreshAos();
+  } else {
+    // Keep dynamically added recommendations visible when the AOS script is unavailable.
+    host.querySelectorAll('.recommended-card[data-aos]').forEach(card => card.removeAttribute('data-aos'));
+  }
   // Suggested items use the same browser-local bag as the main product.
   host.querySelector('.recommended-grid').addEventListener('click', event => {
     const button = event.target.closest('.recommended-add');

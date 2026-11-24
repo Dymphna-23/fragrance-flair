@@ -1,0 +1,43 @@
+<?php
+// Copy to settings.local.php for private local overrides. Keep every secret empty until its implementation phase.
+return [
+    'app' => [
+        'environment' => 'local',
+        'debug' => false,
+        'base_url' => '',
+        'name' => 'Fragrance Flair',
+    ],
+    'database' => [
+        'host' => '',
+        'database' => '',
+        'username' => '',
+        'password' => '',
+    ],
+    'paystack' => [
+        'enabled' => false,
+        'mode' => 'disabled',
+        'test_public_key' => '',
+        'test_secret_key' => '',
+        'live_public_key' => '',
+        'live_secret_key' => '',
+    ],
+    'brevo' => [
+        'enabled' => false,
+        'api_key' => '',
+        'sender_email' => '',
+        'sender_name' => '',
+    ],
+    'whatsapp' => [
+        'enabled' => false,
+        'access_token' => '',
+        'phone_number_id' => '',
+        'business_account_id' => '',
+        'webhook_verify_token' => '',
+        'api_version' => '',
+    ],
+    'webhook' => [
+        'enabled' => false,
+        'base_url' => '',
+        'test_mode' => true,
+    ],
+];

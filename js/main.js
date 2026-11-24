@@ -4,41 +4,9 @@ const root = document.body.dataset.root || '';
 
 // The shared header uses this prefix so its links work on both root and nested product pages.
 const headerHost = document.querySelector('#site-header');
-const footerHost = document.querySelector('#site-footer');
 
-// Build the shared site header; product search now lives behind the navbar search icon.
+// Page files contain a static header/footer fallback; this script enhances it.
 if (headerHost) {
-  headerHost.innerHTML = `
-    <header class="site-header">
-      <nav class="nav-wrap" aria-label="Main navigation">
-        <a class="brand" href="${root}index.html" aria-label="Fragrance Flair home">
-          <img src="${root}img/ff logo white mode.png" alt="" width="42" height="42">
-          <span>FRAGRANCE <b>FLAIR</b></span>
-        </a>
-        <div class="nav-search-control">
-          <button class="nav-search-toggle" type="button" aria-label="Search perfumes" aria-expanded="false" aria-controls="nav-search-panel"><i class="ri-search-line" aria-hidden="true"></i><span class="sr-only">Search perfumes</span></button>
-          <form class="nav-search-panel" id="nav-search-panel" action="${root}fine-perfumes.html" method="get" hidden>
-            <label class="sr-only" for="nav-search-input">Search perfumes</label>
-            <input id="nav-search-input" name="search" type="search" placeholder="Search perfumes…" autocomplete="off">
-            <button type="submit" aria-label="Submit perfume search"><i class="ri-arrow-right-line" aria-hidden="true"></i></button>
-          </form>
-        </div>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation">
-          <i class="ri-menu-3-line" aria-hidden="true"></i>
-        </button>
-        <div class="nav-menu" id="site-menu">
-          <a href="${root}index.html" data-nav="home">Home</a>
-          <a href="${root}about.html" data-nav="about">About Us</a>
-          <a href="${root}products.html" data-nav="products">Our Scents</a>
-
-          <a href="${root}services.html" data-nav="services">What We Offer</a>
-          
-          <a href="${root}register.html" data-nav="register">Register</a>
-          <a class="nav-cart" href="${root}cart.html" data-nav="cart">Bag <span data-cart-count>0</span></a>
-          <a class="nav-contact" href="${root}contact.html" data-nav="contact">Contact Us <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-        </div>
-      </nav>
-    </header>`;
   headerHost.querySelector(`[data-nav="${page}"]`)?.setAttribute('aria-current', 'page');
 
   // Signed-in customers get a profile link in place of the registration shortcut.
@@ -53,23 +21,6 @@ if (headerHost) {
       if (page === 'profile') accountLink.setAttribute('aria-current', 'page');
     })
     .catch(() => { /* Guests retain the Register link when PHP is unavailable. */ });
-}
-
-if (footerHost) {
-  footerHost.innerHTML = `
-    <footer class="site-footer">
-      <a class="brand footer-brand" href="${root}index.html">
-        <img src="${root}img/ff logo white mode.png" alt="" width="40" height="40">
-        <span>FRAGRANCE <b>FLAIR</b></span>
-      </a>
-      <p>Fragrance for the moments that matter.</p>
-      <div class="footer-links"><a href="${root}index.html">Home</a><a href="${root}about.html">About Us</a><a href="${root}products.html">Our Scents</a><a href="${root}fine-perfumes.html">Fine Perfumes</a><a href="${root}cart.html">Shopping Bag</a><a href="${root}services.html">What We Offer</a><a href="${root}contact.html">Contact Us</a></div>
-      <div class="footer-bottom">
-        <span>© <span data-current-year></span> Fragrance Flair</span>
-        <a href="mailto:fragranceflair88@gmail.com">fragranceflair88@gmail.com</a>
-        <a href="tel:+2348137024291">+234 813 702 4291</a>
-      </div>
-    </footer>`;
 }
 
 // AOS animates cards as they enter the viewport. The fallback keeps cards visible if its CDN is unavailable.
@@ -102,16 +53,24 @@ if (searchToggle && searchPanel) {
 const toggle = document.querySelector('.menu-toggle');
 const menu = document.querySelector('#site-menu');
 if (toggle && menu) {
+  const closeMenu = (restoreFocus = false) => {
+    menu.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open navigation');
+    if (restoreFocus) toggle.focus();
+  };
   toggle.addEventListener('click', () => {
     const open = menu.classList.toggle('is-open');
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
   });
-  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    menu.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Open navigation');
-  }));
+  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
+  document.addEventListener('click', event => {
+    if (menu.classList.contains('is-open') && !menu.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.classList.contains('is-open')) closeMenu(true);
+  });
 }
 
 document.querySelectorAll('[data-current-year]').forEach(el => el.textContent = String(new Date().getFullYear()));
@@ -124,14 +83,35 @@ if (enquiryForm) {
     const select = enquiryForm.querySelector('[name="interest"]');
     if (select && [...select.options].some(option => option.value === interest)) select.value = interest;
   }
-  enquiryForm.addEventListener('submit', event => {
+  enquiryForm.addEventListener('submit', async event => {
     event.preventDefault();
     if (!enquiryForm.reportValidity()) return;
     const notice = document.querySelector('#form-notice');
-    notice.hidden = false;
-    notice.textContent = 'Thank you for your enquiry. This form is a preview and has not sent your message. Please email or call us using the contact details on this page.';
-    enquiryForm.reset();
-    notice.scrollIntoView({behavior:'smooth',block:'center'});
+    const button = enquiryForm.querySelector('[type="submit"]');
+    const data = new FormData(enquiryForm);
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+    try {
+      // The shared customer session endpoint provides the storefront's CSRF token.
+      const sessionResponse = await fetch('backend/customer/session.php', {credentials:'same-origin', headers:{Accept:'application/json'}});
+      const session = await sessionResponse.json();
+      if (!sessionResponse.ok || !session.csrf_token) throw new Error('Could not start a secure enquiry session. Reload this page and try again.');
+      data.set('csrf_token', session.csrf_token);
+      const response = await fetch(enquiryForm.action, {method:'POST', body:data, credentials:'same-origin', headers:{Accept:'application/json'}});
+      const result = await response.json();
+      notice.hidden = false;
+      notice.textContent = result.message || (response.ok ? 'Your enquiry has been received.' : 'We could not save your enquiry. Please try again later.');
+      notice.setAttribute('role', response.ok && result.ok ? 'status' : 'alert');
+      if (response.ok && result.ok) enquiryForm.reset();
+    } catch (error) {
+      notice.hidden = false;
+      notice.setAttribute('role', 'alert');
+      notice.textContent = error instanceof Error ? error.message : 'We could not save your enquiry. Please try again later.';
+    } finally {
+      button.disabled = false;
+      button.removeAttribute('aria-busy');
+      notice.scrollIntoView({behavior:'smooth',block:'center'});
+    }
   });
 }
 
@@ -142,10 +122,5 @@ function updateCartCount() {
 }
 updateCartCount();
 window.addEventListener('storage', updateCartCount);
-
-
-
-
-
-
+document.body.classList.add('js-enhanced');
 

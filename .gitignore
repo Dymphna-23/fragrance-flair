@@ -1,4 +1,11 @@
-backend/config/database.local.php
+# Private local configuration overrides; example files remain tracked.
+backend/config/*.local.php
+!backend/config/*.example.php
 backend/runtime/sessions/*
 !backend/runtime/sessions/.gitkeep
+
+# Environment files are not used by the current app, but must not be committed if added later.
+/.env
+/.env.*
+!/.env.example
 

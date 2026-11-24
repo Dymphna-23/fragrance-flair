@@ -1,5 +1,4 @@
 # Fragrance Flair project phases
-
 ## Phase 1 — Public website frontend
 - [x] Preserve the existing Fragrance Flair storefront and brand assets
 - [x] Create Home, About Us, Products, Services, and Contact Us pages
@@ -24,7 +23,7 @@
 - [x] Use a compact dropdown navigation menu on tablet widths
 - [x] Comment each HTML section and document CSS groups and shared JavaScript behavior
 - [x] Check page links, image references, and JavaScript syntax
-- [ ] Preview desktop, laptop, tablet, and mobile layouts
+- [x] Preview desktop, laptop, tablet, and mobile layouts at 1440, 1366, 768, 390, and 360px
 
 ## Phase 2 — CRM backend foundation
 - [x] Plan the PHP and MySQL application structure in `backend/`
@@ -33,28 +32,44 @@
 - [x] Add session-based admin login/logout, password hashing, CSRF checks, and a protected dashboard
 - [x] Add customer registration/sign-in, customer session endpoints, and sign-out with hashed passwords and CSRF checks
 - [x] Add a customer profile with saved-address add/edit/remove/default actions
-- [x] Add authenticated pending-order creation using server-side product prices and order-time delivery snapshots
+- [x] Add authenticated quotation requests using server-side prices and order-time delivery snapshots
 - [x] Create/import the database in local MySQL and verify the PDO connection
 - [x] Import migration `backend/schema/002_customer_addresses_and_orders.sql` into the local MySQL database
-- [ ] Verify customer login, address editing, and protected order creation through XAMPP
-- [ ] Create the first admin account and verify login/logout through XAMPP
-- [ ] Connect product CRUD and public product cards to live database records
+- [x] Verify customer registration/login, address add/edit, server-priced order creation, and guest order blocking through XAMPP
+- [x] Verify admin login/logout, product create/edit/archive, public catalogue API, and dynamic product detail through XAMPP using temporary test accounts
+- [x] Add Admin/Staff account-type selection at CRM login and enforce product-management role access
+- [x] Let Admin create, edit, deactivate, and reactivate staff accounts while preserving staff CRM history
+- [x] Assign orders to active staff with the lightest open order queue; add admin balancing and reassignment
+- [x] Give staff a scoped CRM view for assigned orders and allow order status updates
+- [x] Connect public enquiry/complaint submissions to the CRM and distribute new cases across active staff
+- [x] Add enquiry assignment/reassignment, staff response-note logging, and status tracking
+- [x] Show admin staff workload, order completion, response counts, and average first logged response time
+- [x] Add permanent product deletion while preserving order-time item snapshots
+- [x] Apply migration `backend/schema/003_staff_workflow.sql` to local MySQL
+- [x] Seed 116 current products from the provided price/image data into MySQL
+- [x] Connect admin product CRUD and public product cards/details to live database records
+- [x] Create the first permanent CRM admin account using the owner's email/name/password
+- [x] Verify the owner's permanent Admin account can sign in and out through XAMPP using the normal login and sign-out forms
 
 ## Phase 3 — Customer records
-- [ ] Add, view, edit, delete, categorize, and search CRM customers
-- [ ] Store Fragrance Flair product interests and contact details
+- [x] Add, view, edit, delete, categorize, and search CRM customers
+- [x] Store Fragrance Flair product interests and contact details
 
 ## Phase 4 — CRM activity
-- [ ] Record customer calls, messages, enquiries, and other interactions
-- [ ] Schedule follow-ups and track overdue/completed status
-- [ ] Build dashboard activity summaries
+- [x] Record public enquiries/complaints and staff response notes with status and ownership
+- [x] Record other customer calls and messages as interactions
+- [x] Schedule follow-ups and track overdue/completed status
+- [x] Build dashboard activity summaries
 
 ## Phase 5 — Integration and quality review
-- [ ] Connect public enquiries to the CRM where appropriate
+- [x] Connect public enquiries to the CRM and make them available to staff
 - [x] Require customer sign-in/registration before PHP can create an order; preserve the cart through authentication and enforce customer ownership on PHP endpoints
 - [ ] Configure a real payment provider before enabling card/bank payment
 - [ ] Add delivery pricing and display the final delivery-inclusive total before payment
-- [ ] Calculate order totals from server-side product data and verify provider callbacks before marking orders paid
+- [ ] Configure delivery pricing and payment provider before calculating final payable totals or verifying payment callbacks
+- [x] Add admin product-performance reporting for best sellers and active products with no recent order activity
+- [x] Track product stock as untracked, in-stock quantity, or out of stock in the CRM
+- [x] Restore the customer profile sign-out button's visibility and theme styling
 - [ ] Check forms, validation, database behavior, and project-defence flow
 
 ## Phase 6 — Hosting and submission
@@ -62,7 +77,7 @@
 - [ ] Upload the PHP/MySQL CRM and verify the live application
 - [ ] Submit the live project URL
 
-**Current phase:** Phase 2 — CRM backend foundation. Customer account, profile-address, and authenticated pending-order code is in place. Migration `002` has been applied locally and the customer/order tables are present. The actual customer login, address editing, and protected order flow still need verification through XAMPP. Payment processing remains disabled until a payment provider is configured, and delivery fees still need to be set. A first CRM admin account and login/logout flow also remain to be verified. Product CRUD and public database-backed catalogue integration remain upcoming. Phase 1 visual viewport review remains pending.
+**Current phase:** Phase 5 — Integration and quality review. Phases 1–4 are complete. Phase 4 now records customer calls/messages, schedules follow-ups, tracks assignment and overdue/completed/cancelled status, and shows interaction and follow-up summaries on admin and staff dashboards. Local XAMPP smoke checks verified interaction creation, follow-up assignment and completion, overdue labeling and dashboard counts; temporary test records were removed. Existing interaction/follow-up tables were reused, so no schema migration was needed. Phase 1 responsive review passed at 1440, 1366, 768, 390, and 360px across the five public pages; mobile navigation checks passed at 390 and 360px. Cart checkout verifies current catalogue prices before submission and records signed-in customer requests as `quote_requested`; delivery fee and final total remain NULL until quoted. Migration `004` supports this and prevents duplicate submissions. Online payment stays disabled. Product-performance counts use non-cancelled order demand, including quote requests, and are not paid-sales or revenue figures. Existing registration/login and profile address handling are preserved. Staff account management, assigned order/enquiry queues, contact-form enquiry capture, response logging, and admin performance summaries are implemented. Owner Admin sign-in and sign-out have been verified through XAMPP. Phases 2–4 are complete. Staff response notes are internal logs, not outbound email/WhatsApp messages.
 
 
 
