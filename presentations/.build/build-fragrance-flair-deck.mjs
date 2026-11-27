@@ -59,17 +59,17 @@ function arrow(slide,x,y,w=46,color=C.violet) {
 // 01 — Editorial cover using a fragrance photograph from the project assets.
 {
  const s=deck.slides.add(); s.background.fill=C.plum; box(s,0,0,13,H,C.violet);
- text(s,"FRAGRANCE",66,78,650,70,42,C.cream,{font:SERIF});
- text(s,"FLAIR",66,143,650,82,52,C.cream,{font:SERIF,italic:true});
- rule(s,68,247,104,C.violet,3);
- text(s,"A fragrance e-commerce storefront\nand customer relationship system",68,278,570,104,20,C.muted);
- text(s,"PROJECT PRESENTATION",68,435,520,28,11,C.lilac,{bold:true});
- text(s,"Presented by:  [Your Name]",68,482,480,30,14,C.cream);
+ image(s,"logo",64,68,94,94,"contain","Existing Fragrance Flair logo");
+ text(s,"FRAGRANCE FLAIR",176,80,480,64,34,C.cream,{font:SERIF});
+ rule(s,68,213,104,C.violet,3);
+ text(s,"A fragrance e-commerce storefront\nand customer relationship system",68,244,570,104,20,C.muted);
+ text(s,"PROJECT PRESENTATION",68,405,520,28,11,C.lilac,{bold:true});
+ text(s,"Storefront · customer support · CRM",68,451,520,30,14,C.cream);
  text(s,"Fragrance commerce, connected to customer care.",68,556,540,36,13,C.muted,{italic:true});
  image(s,"hero.jpg",700,0,580,H,"cover","Elegant perfume bottle from the Fragrance Flair project image collection");
  box(s,680,0,20,H,C.plum);
  text(s,"FRAGRANCE FLAIR",68,664,420,20,9,C.muted,{bold:true});
- text(s,"01 / 15",1120,664,96,20,9,C.muted,{align:"right"});
+ text(s,"01 / "+TOTAL_SLIDES,1120,664,96,20,9,C.muted,{align:"right"});
 }
 // 02 — Business problem.
 {
@@ -159,54 +159,81 @@ function arrow(slide,x,y,w=46,color=C.violet) {
  rows.forEach((r,i)=>{const y=228+i*72;text(s,r[0],72,y,208,24,10,C.lilac,{bold:true});rule(s,292,y+10,38,C.violet,2);text(s,r[1],356,y-1,810,44,17,C.cream,{font:SANS});});
  text(s,"Deployment target: InfinityFree. Live hosting verification and final project URL remain to be completed.",72,598,1080,38,12,C.muted);
 }
-// 11 — Actual database structures.
+// 11 — Database inventory from the base schema and numbered migrations.
 {
- const s=base(11,"Database design: connected records","10  ·  Database",false,"The schema stores customer relationships, order snapshots and payment evidence separately.");
- const boxes=[{x:64,y:250,w:252,h:96,t:"customers\ncustomer_accounts"},{x:64,y:402,w:252,h:96,t:"inquiries\ninquiry_messages"},{x:482,y:250,w:270,h:96,t:"orders\norder_items"},{x:482,y:402,w:270,h:96,t:"interactions\nfollow_ups"},{x:922,y:250,w:294,h:96,t:"payment_transactions\norder_delivery_payment_confirmations"},{x:922,y:402,w:294,h:96,t:"admin_users\norder_payment_review_audit"}];
- boxes.forEach((b)=>{box(s,b.x,b.y,b.w,b.h,C.white,{stroke:C.line,radius:6});text(s,b.t,b.x+16,b.y+14,b.w-32,b.h-28,b.x>=900?10:14,C.ink,{font:SERIF,bold:true,align:"center"});});
- arrow(s,344,292,112,C.violet);arrow(s,344,444,112,C.violet);arrow(s,790,292,100,C.violet);arrow(s,790,444,100,C.violet);
- text(s,"Customer ownership",342,263,128,22,9,C.violet,{bold:true,align:"center"});text(s,"Assigned work",342,416,128,22,9,C.violet,{bold:true,align:"center"});
- text(s,"Order/payment history",782,263,128,22,9,C.violet,{bold:true,align:"center"});text(s,"Staff decisions",782,416,128,22,9,C.violet,{bold:true,align:"center"});
- text(s,"Key idea: saved order items keep product names and prices as order-time snapshots.",64,554,1100,36,13,C.body,{italic:true});
+ const s=base(11,"Database inventory","10  ·  Database",false,"The project configuration resolves to one application database; the listed tables are defined across the base schema and migrations.");
+ box(s,64,202,1152,48,C.pale,{radius:6});
+ text(s,"1 configured application database",82,211,360,27,14,C.ink,{bold:true});
+ text(s,"fragrance_flair_crm",449,211,330,27,14,C.violet,{bold:true});
+ text(s,"20 table definitions",850,211,340,27,13,C.ink,{bold:true,align:"right"});
+ const groups=[
+  {x:64,title:"CUSTOMERS & CATALOGUE",items:[["admin_users","CRM staff and roles"],["customer_categories","Customer segments"],["customers","Customer contact records"],["customer_accounts","Customer sign-in accounts"],["customer_addresses","Saved delivery addresses"],["product_categories","Catalogue groups"],["products","Prices, stock and product details"],["customer_product_interests","Customer/product interests"]]},
+  {x:354,title:"SUPPORT & ACTIVITY",items:[["inquiries","Customer enquiries"],["inquiry_responses","Staff email-reply records"],["inquiry_messages","Customer-facing conversation messages"],["inquiry_message_audit","Message send and delivery audit"],["interactions","Logged customer contact"],["follow_ups","Scheduled customer follow-up tasks"]]},
+  {x:644,title:"ORDERS & FULFILMENT",items:[["orders","Order, address and status snapshots"],["order_items","Saved product, quantity and price lines"],["order_status_history","Order transition audit trail"],["order_payment_review_audit","Late-payment review decisions"],["order_delivery_payment_confirmations","Verified delivery-transfer receipts"]]},
+  {x:934,title:"PAYMENT RECORDS",items:[["payment_transactions","Paystack product-payment attempts and verification"],["order_delivery_payment_confirmations","Separate delivery-transfer confirmation"],["order_payment_review_audit","Review and refund decision history"],["orders","Saved subtotal, delivery fee and final total"],["order_items","Historical product and price snapshots"]]},
+ ];
+ for(const group of groups){
+  text(s,group.title,group.x,270,270,22,9,C.violet,{bold:true});
+  group.items.forEach(([name,purpose],i)=>{const y=301+i*43;text(s,name,group.x,y,270,17,9,C.ink,{bold:true});text(s,purpose,group.x,y+17,270,24,8.2,C.body);});
+ }
+ text(s,"The database server-wide inventory could not be queried in this session; this is the single database name used by application configuration, not a count of MariaDB system schemas.",64,635,1152,22,8.5,C.body,{italic:true});
 }
-// 12 — Security.
+// 12 — Editable relationship diagram based on the project's foreign keys and snapshots.
 {
- const s=base(12,"Security and reliability","11  ·  Security",true,"Trust depends on enforcing ownership and financial rules on the server, not the browser.");
+ const s=base(12,"How the records relate","11  ·  Database relationships",true,"Ownership links customer activity to its account while orders and money records remain separate.");
+ const node=(x,y,w,h,title,body)=>{box(s,x,y,w,h,C.plum2,{stroke:C.violet,radius:8});text(s,title,x+14,y+10,w-28,24,10,C.lilac,{bold:true});text(s,body,x+14,y+39,w-28,h-46,10,C.cream);};
+ node(64,230,300,126,"CUSTOMER RECORDS","customers · customer_accounts\ncustomer_addresses · customer_product_interests");
+ node(490,230,300,126,"ORDERS","orders · order_items\nSaved contact and product-price snapshots");
+ node(916,230,300,126,"PRODUCT CATALOGUE","products · product_categories\nCurrent catalogue data is separate from snapshots");
+ arrow(s,375,288,92,C.violet);text(s,"1 : many",383,258,78,20,8.5,C.lilac,{bold:true,align:"center"});
+ arrow(s,801,288,92,C.violet);text(s,"product link",807,258,80,20,8.5,C.lilac,{bold:true,align:"center"});
+ node(64,426,300,126,"CUSTOMER SUPPORT","inquiries · inquiry_responses\ninquiry_messages · inquiry_message_audit");
+ node(490,426,300,126,"CUSTOMER ACTIVITY","interactions · follow_ups\ncustomer_categories");
+ node(916,426,300,126,"CRM & PAYMENT AUDIT","admin_users · payment_transactions\norder_delivery_payment_confirmations\norder_payment_review_audit · order_status_history");
+ box(s,64,580,1152,56,C.plum3,{stroke:C.plum2,radius:6});
+ text(s,"Relationships",82,590,140,22,9,C.lilac,{bold:true});
+ text(s,"Customers 1:1 accounts; customers 1:N addresses, orders, enquiries and activity; orders 1:N items, payment attempts and audit events; delivery confirmation is separate.",226,587,960,38,9.4,C.muted);
+ // Dashed-free relationship cues: customer-to-support/activity and order-to-finance are documented in the caption above.
+ arrow(s,375,484,92,C.violet);arrow(s,801,484,92,C.violet);
+}
+// 13 — Security.
+{
+ const s=base(13,"Security and reliability","12  ·  Security",true,"Trust depends on enforcing ownership and financial rules on the server, not the browser.");
  const left=[["01","Session authentication","Customer and CRM access require server-side sessions."],["02","Role and assignment checks","CRM actions enforce role and assigned-order permissions."],["03","Prepared database access","PDO prepared statements protect input-bound queries."]];
  const right=[["04","CSRF and validation","Sensitive actions validate requests and submitted values."],["05","Server-side payment checks","Saved order amounts and provider verification drive payment state."],["06","Separate audit records","Delivery and payment-review decisions retain actor and time."]];
  left.forEach((r,i)=>row(s,r[0],r[1],r[2],70,220+i*122,520,true));
  right.forEach((r,i)=>row(s,r[0],r[1],r[2],666,220+i*122,540,true));
  text(s,"A browser redirect alone is not evidence that a payment succeeded.",70,602,1100,28,12,C.lilac,{italic:true});
 }
-// 13 — Demonstration sequence.
+// 14 — Demonstration sequence.
 {
- const s=base(13,"Live system demonstration","12  ·  Demonstration",false,"A clear sequence lets the examiner follow the customer journey and then inspect CRM records.");
+ const s=base(14,"Project demonstration","13  ·  Demonstration",false,"A clear sequence lets the examiner follow the customer journey and then inspect CRM records.");
  const demos=[["01","Storefront","Browse a category and open a product detail page."],["02","Customer account","Register or sign in; review profile and delivery address."],["03","Support","Submit a test enquiry and view accepted email replies."],["04","CRM workspace","Show assignment, staff response, order queue and delivery-fee entry."],["05","Order record","Compare product subtotal, delivery fee, total and separate statuses."]];
  demos.forEach((d,i)=>{const y=214+i*78;text(s,d[0],70,y,54,24,11,C.violet,{bold:true});text(s,d[1],142,y-2,250,30,17,C.ink,{font:SERIF});text(s,d[2],398,y,750,36,13,C.body);rule(s,142,y+49,1000,C.line,1);});
  text(s,"For defence: use a local test account and do not initiate a live payment.",70,625,1100,22,11,C.violet,{bold:true});
 }
-// 14 — Challenges and next steps.
+// 15 — Implemented features and pending verification.
 {
- const s=base(14,"What is complete — and what remains","13  ·  Challenges & next steps",true,"The project keeps finished capabilities separate from work that still needs verification.");
- const finished=["Enquiry saving and CRM visibility have been tested.","Brevo enquiry replies have been delivered to a customer.","Delivery fee and transfer confirmation passed database integration tests."];
- const next=["Run an end-to-end Paystack test transaction with test credentials.","Verify late-payment review decisions against the active database and browser workflow.","Enforce and test a complete allowed order-status transition map.","Finish InfinityFree deployment checks and submit the live URL."];
- label(s,"Verified or implemented",72,222,500,true);
- finished.forEach((v,i)=>{text(s,String(i+1).padStart(2,"0"),72,266+i*76,42,24,10,C.violet,{bold:true});text(s,v,124,262+i*76,440,56,13,C.cream);});
- label(s,"Still to verify or complete",672,222,520,true);
- next.forEach((v,i)=>{text(s,String(i+1).padStart(2,"0"),672,266+i*76,42,24,10,C.lilac,{bold:true});text(s,v,724,262+i*76,468,56,12,C.muted);});
- text(s,"Late-payment review actions are present in code; do not treat that as proof of active-database or browser sign-off.",72,582,1110,42,10,C.lilac,{italic:true});
+ const s=base(15,"Implemented features and pending checks","14  ·  Project status",true,"The presentation separates implemented application workflows from provider and deployment verification.");
+ const finished=["Customer accounts, saved addresses and order history are implemented.","CRM enquiry handling, staff assignments, customer replies and follow-up tools are implemented.","Order transitions, late-payment review and separate delivery-payment controls have focused automated tests.","Sales analytics reports verified live product payments separately from delivery collections."];
+ const next=["Complete an end-to-end Paystack test-mode checkout and verify its return flow.","Verify Brevo email delivery to a controlled test inbox; sandbox acceptance is not delivery.","Complete InfinityFree runtime checks and record the deployed project URL.","Confirm the deployed database migration state and browser behaviour."];
+ label(s,"Implemented / tested in code",72,222,500,true);
+ finished.forEach((v,i)=>{text(s,String(i+1).padStart(2,"0"),72,266+i*68,42,24,10,C.violet,{bold:true});text(s,v,124,260+i*68,440,56,12.4,C.cream);});
+ label(s,"Pending external / live verification",672,222,520,true);
+ next.forEach((v,i)=>{text(s,String(i+1).padStart(2,"0"),672,266+i*68,42,24,10,C.lilac,{bold:true});text(s,v,724,260+i*68,468,56,12,C.muted);});
+ text(s,"Paystack has not been configured or tested with a real provider transaction; no live payment or customer email delivery is claimed here.",72,570,1110,48,10,C.lilac,{italic:true});
 }
-// 15 — Closing.
+// 16 — Closing.
 {
  const s=deck.slides.add();s.background.fill=C.plum;
+ image(s,"logo",562,76,96,96,"contain","Existing Fragrance Flair logo");
  image(s,"closing.jpg",0,0,498,H,"cover","Fragrance image asset used in the Fragrance Flair storefront");
  box(s,478,0,22,H,C.plum);
- text(s,"FRAGRANCE FLAIR",562,124,620,30,11,C.lilac,{bold:true});
- text(s,"A better way\nto care for every\ncustomer.",562,186,630,230,37,C.cream,{font:SERIF});
- rule(s,565,452,98,C.violet,3);
- text(s,"A storefront for discovery.\nA CRM for consistent follow-through.",565,486,585,72,17,C.muted);
- text(s,"Thank you",565,596,400,40,20,C.violet,{font:SERIF,italic:true});
- rule(s,64,666,1152,C.plum2,1);text(s,"FRAGRANCE FLAIR  ·  PROJECT PRESENTATION",64,675,700,20,8,C.muted,{bold:true});text(s,"15 / 15",1086,674,130,22,9,C.muted,{align:"right"});
+ text(s,"A fragrance storefront\nand customer CRM",562,200,630,160,35,C.cream,{font:SERIF});
+ rule(s,565,390,98,C.violet,3);
+ text(s,"A storefront for discovery.\nA CRM for consistent follow-through.",565,424,585,72,17,C.muted);
+ text(s,"Thank you",565,572,400,40,20,C.lilac,{font:SERIF,italic:true});
+ rule(s,64,666,1152,C.plum2,1);text(s,"FRAGRANCE FLAIR  ·  PROJECT PRESENTATION",64,675,700,20,8,C.muted,{bold:true});text(s,String(TOTAL_SLIDES).padStart(2,"0")+" / "+TOTAL_SLIDES,1086,674,130,22,9,C.muted,{align:"right"});
 }
 
 await fs.mkdir(build,{recursive:true});
