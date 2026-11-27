@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_once __DIR__ . '/../includes/customer_auth.php';
 require_once __DIR__ . '/../includes/payments.php';
+require_once __DIR__ . '/../includes/payment_review.php';
 
 $customer = require_customer();
 try {
@@ -35,19 +36,9 @@ try {
         $order['payment_message'] = '';
 
         if ($order['product_payment_complete']) {
-            $order['payment_message'] = match ($order['payment_review_status']) {
-                'pending' => 'Product payment received. The order is awaiting manual review.',
-                'approved' => 'Product Payment Completed. The late-payment review was approved.',
-                'refund_required' => 'Product payment was received, but a refund is required. The order is on hold while our team handles the next steps.',
-                'refund_completed' => 'A refund completion has been recorded as verified by our team. This order will not proceed to fulfilment.',
-                default => 'Product Payment Completed',
-            };
+            $order['payment_message'] = customer_payment_review_message((string) $order['payment_review_status'], true);
         } elseif ($order['payment_review_status'] !== 'not_required') {
-            $order['payment_message'] = match ($order['payment_review_status']) {
-                'refund_required' => 'A refund is required for this product payment. The order is on hold while our team handles the next steps.',
-                'refund_completed' => 'A refund completion has been recorded as verified by our team. This order will not proceed to fulfilment.',
-                default => 'Product payment is unavailable while this order is under review.',
-            };
+            $order['payment_message'] = customer_payment_review_message((string) $order['payment_review_status'], false);
         } elseif ($order['quotation_expired']) {
             $order['payment_message'] = 'This quotation has expired. Accept an updated quotation before paying.';
         } elseif ($order['latest_product_payment_status'] === 'success') {

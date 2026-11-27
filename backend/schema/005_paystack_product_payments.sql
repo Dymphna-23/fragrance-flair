@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS payment_transactions (
     KEY idx_payment_transactions_order_type_date (order_id, payment_type, created_at),
     KEY idx_payment_transactions_customer_date (customer_id, created_at),
     KEY idx_payment_transactions_status_date (status, created_at),
+    KEY idx_payment_transactions_analytics (payment_type, provider, mode, status, verified_at, order_id),
     CONSTRAINT fk_payment_transactions_order FOREIGN KEY (order_id) REFERENCES orders(id) ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT fk_payment_transactions_customer FOREIGN KEY (customer_id) REFERENCES customers(id) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

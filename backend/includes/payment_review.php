@@ -11,6 +11,27 @@ function payment_review_blocks_fulfilment(string $reviewStatus, string $refundSt
         || in_array($refundStatus, ['required', 'completed_verified'], true);
 }
 
+/** Customer-safe copy only; internal review notes and provider details are never projected. */
+function customer_payment_review_message(string $reviewStatus, bool $productPaymentComplete): string
+{
+    if ($productPaymentComplete) {
+        return match ($reviewStatus) {
+            'pending' => 'Product payment received. The order is awaiting manual review.',
+            'approved' => 'Product Payment Completed. The late-payment review was approved.',
+            'refund_required' => 'Product payment was received, but a refund is required. The order is on hold while our team handles the next steps.',
+            'refund_completed' => 'A refund completion has been recorded as verified by our team. This order will not proceed to fulfilment.',
+            default => 'Product Payment Completed',
+        };
+    }
+
+    return match ($reviewStatus) {
+        'refund_required' => 'A refund is required for this product payment. The order is on hold while our team handles the next steps.',
+        'refund_completed' => 'A refund completion has been recorded as verified by our team. This order will not proceed to fulfilment.',
+        'pending', 'approved' => 'Product payment is unavailable while this order is under review.',
+        default => '',
+    };
+}
+
 function payment_review_note(mixed $value, string $label = 'decision reason'): string
 {
     if (!is_string($value)) throw new InvalidArgumentException('Enter a ' . $label . '.');

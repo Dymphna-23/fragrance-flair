@@ -15,6 +15,7 @@ $crmLinks[] = ['file' => 'activity.php', 'label' => 'Customer activity', 'icon' 
 if ($crmCanManage) $crmLinks[] = ['file' => 'customers.php', 'label' => 'Customers', 'icon' => 'bi-person-lines-fill'];
 if ($crmCanManage) $crmLinks[] = ['file' => 'products.php', 'label' => 'Products', 'icon' => 'bi-droplet'];
 if ($crmCanManage) $crmLinks[] = ['file' => 'product-performance.php', 'label' => 'Product performance', 'icon' => 'bi-bar-chart-line'];
+if ($crmCanManage) $crmLinks[] = ['file' => 'sales-analytics.php', 'label' => 'Sales analytics', 'icon' => 'bi-currency-exchange'];
 if ($crmIsAdmin) $crmLinks[] = ['file' => 'staff.php', 'label' => 'Staff accounts', 'icon' => 'bi-people'];
 ?>
 <!-- Shared desktop sidebar and mobile navigation drawer for every CRM screen. -->

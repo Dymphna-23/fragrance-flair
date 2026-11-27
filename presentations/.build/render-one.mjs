@@ -1,0 +1,10 @@
+import fs from "node:fs/promises";
+import {pathToFileURL} from "node:url";
+const {FileBlob,PresentationFile}=await import(pathToFileURL("C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs").href);
+console.log("import");
+const p=await PresentationFile.importPptx(await FileBlob.load("C:/Users/HP/Desktop/fragrance flair/presentations/output/Fragrance_Flair_Project_Presentation.pptx"));
+console.log("pptx loaded",p.slides.items.length);
+const b=await p.slides.items[0].export({format:"png",scale:0.5});
+console.log("rendered");
+await fs.writeFile("C:/Users/HP/Desktop/fragrance flair/presentations/.build/slide-01-test.png",new Uint8Array(await b.arrayBuffer()));
+console.log("saved");

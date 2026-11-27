@@ -1,0 +1,17 @@
+import fs from "node:fs/promises";
+import {pathToFileURL} from "node:url";
+console.log("start");
+const {Presentation,PresentationFile}=await import(pathToFileURL("C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs").href);
+console.log("imported");
+const p=Presentation.create({slideSize:{width:1280,height:720}});
+const s=p.slides.add();s.background.fill="#17101D";
+const t=s.shapes.add({geometry:"textbox",position:{left:100,top:100,width:500,height:100},fill:"none",line:{style:"solid",fill:"none",width:0}});
+t.text="probe"; t.text.style={typeface:"Georgia",fontSize:"32pt",color:"#ffffff"};
+console.log("shaped");
+const draft=await PresentationFile.exportPptx(p);
+console.log("export pptx");
+await draft.save("C:/Users/HP/Desktop/fragrance flair/presentations/.build/probe.pptx");
+console.log("saved pptx");
+const png=await p.export({slide:s,format:"png",scale:1});
+await fs.writeFile("C:/Users/HP/Desktop/fragrance flair/presentations/.build/probe.png",new Uint8Array(await png.arrayBuffer()));
+console.log("saved png");

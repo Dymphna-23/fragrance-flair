@@ -1,0 +1,11 @@
+{"kind":"deck","id":"pr/2tisgq","name":"Deck"}
+{"kind":"layout","id":"ly/7ed0r21w","editable":false,"name":"Master","type":"master"}
+{"kind":"layout","id":"ly/cbed4zax","editable":false,"name":"Title Slide","type":"title","placeholders":[{"name":"title","type":"title"},{"name":"subtitle","type":"subtitle"}]}
+{"kind":"layout","id":"ly/nm5436d8","editable":false,"name":"Section Header","type":"sectionHeader","placeholders":[{"name":"title","type":"title"}]}
+{"kind":"layout","id":"ly/gvqtwb6x","editable":false,"name":"Title and Body","type":"tx","placeholders":[{"name":"title","type":"title"},{"name":"body","type":"body"}]}
+{"kind":"layout","id":"ly/58r6hkvu","editable":false,"name":"Title and Two Column","type":"twoColTx","placeholders":[{"name":"title","type":"title"},{"name":"Left column","type":"body"},{"name":"Right column","type":"body"}]}
+{"kind":"layout","id":"ly/fmhgbedk","editable":false,"name":"Title and One Column","type":"tx","placeholders":[{"name":"title","type":"title"},{"name":"body","type":"body"}]}
+{"kind":"layout","id":"ly/4zmp8fex","editable":false,"name":"Blank","type":"blank"}
+{"kind":"slide","id":"sl/pahdny","slideIndex":0,"layout":{"id":"ly/4zmp8fex","name":"Blank"},"title":"FRAGRANCE","textShapes":1,"backgroundColor":"rgba(23,16,29,1)"}
+{"kind":"textbox","id":"sh/g76pwzm1","slideIndex":0,"position":{"left":66,"top":78,"width":650,"height":70},"text":"FRAGRANCE","geometry":"rect","lineWidth":0,"style":{"fontSize":56,"typeface":"Georgia","color":"#F6F1EA","alignment":"left"}}
+{"kind":"notes","id":"nt/pahdny","slideIndex":0,"text":""}

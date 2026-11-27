@@ -39,6 +39,11 @@ $assert($refundRequired['review_status']==='refund_required' && $refundRequired[
 $assert(payment_review_blocks_fulfilment('refund_required','required'),'Fulfilment was not blocked while refund is outstanding.');
 $assert(payment_review_blocks_fulfilment('pending','not_required'),'Fulfilment was not blocked while review is pending.');
 $assert(!payment_review_blocks_fulfilment('approved','not_required'),'Approved order remains incorrectly blocked.');
+$assert(str_contains(customer_payment_review_message('pending',true),'awaiting manual review'),'Customer does not see pending review.');
+$assert(str_contains(customer_payment_review_message('approved',true),'review was approved'),'Customer does not see approval outcome.');
+$assert(str_contains(customer_payment_review_message('refund_required',true),'refund is required'),'Customer does not see refund-required outcome.');
+$assert(str_contains(customer_payment_review_message('refund_completed',true),'recorded as verified'),'Customer does not see verified-refund outcome.');
+$assert(!str_contains(customer_payment_review_message('refund_required',true),'provider reference'),'Customer copy exposes a provider reference.');
 $beforePayments=(int)$pdo->query('SELECT COUNT(*) FROM payment_transactions')->fetchColumn();
 $assert((string)$pdo->query('SELECT status FROM payment_transactions WHERE order_id=2')->fetchColumn()==='success','Original successful payment was altered.');
 $assert((int)$pdo->query('SELECT COUNT(*) FROM payment_transactions')->fetchColumn()===$beforePayments,'A refund/payment transaction was created automatically.');
