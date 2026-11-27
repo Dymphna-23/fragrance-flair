@@ -218,9 +218,9 @@ function ff_config(): array
 }
 
 /** Return only values safe for an intentional public status response. */
-function ff_public_config(): array
+function ff_public_config(?array $config = null): array
 {
-    $config = ff_config();
+    $config ??= ff_config();
     return [
         'app_name' => $config['app']['name'],
         'environment' => $config['app']['environment'],
