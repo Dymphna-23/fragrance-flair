@@ -30,7 +30,7 @@ function ff_build_config(?array $environment = null, ?array $private = null, ?ar
             'FF_ENV', 'FF_DEBUG', 'FF_BASE_URL', 'FF_APP_NAME',
             'FF_DB_HOST', 'FF_DB_NAME', 'FF_DB_USER', 'FF_DB_PASS',
             'FF_PAYSTACK_ENABLED', 'FF_PAYMENT_MODE',
-            'FF_PAYSTACK_TEST_PUBLIC_KEY', 'FF_PAYSTACK_TEST_SECRET_KEY',
+            'FF_PAYSTACK_TEST_PUBLIC_KEY', 'FF_PAYSTACK_TEST_SECRET_KEY', 'FF_PAYSTACK_TEST_WEBHOOK_SECRET',
             'FF_PAYSTACK_LIVE_PUBLIC_KEY', 'FF_PAYSTACK_LIVE_SECRET_KEY',
             'FF_BREVO_ENABLED', 'FF_BREVO_API_KEY', 'FF_BREVO_SENDER_EMAIL', 'FF_BREVO_SENDER_NAME',
             'FF_WHATSAPP_ENABLED', 'FF_WHATSAPP_ACCESS_TOKEN', 'FF_WHATSAPP_PHONE_NUMBER_ID',
@@ -83,6 +83,9 @@ function ff_build_config(?array $environment = null, ?array $private = null, ?ar
     if ($baseUrl !== '' && filter_var($baseUrl, FILTER_VALIDATE_URL) === false) {
         throw new RuntimeException('FF_BASE_URL must be a valid absolute URL.');
     }
+    if ($baseUrl !== '' && (parse_url($baseUrl, PHP_URL_USER) !== null || parse_url($baseUrl, PHP_URL_PASS) !== null)) {
+        throw new RuntimeException('FF_BASE_URL must not contain URL credentials.');
+    }
     if ($production && $baseUrl !== '' && strtolower((string) parse_url($baseUrl, PHP_URL_SCHEME)) !== 'https') {
         throw new RuntimeException('Production FF_BASE_URL must use HTTPS.');
     }
@@ -96,7 +99,10 @@ function ff_build_config(?array $environment = null, ?array $private = null, ?ar
             return (string) $legacyDatabase[$privateKey];
         }
         if (isset($private['database']) && is_array($private['database']) && array_key_exists($privateKey, $private['database'])) {
-            return (string) $private['database'][$privateKey];
+            $privateValue = (string) $private['database'][$privateKey];
+            if ($privateValue !== '' || $privateKey === 'password') {
+                return $privateValue;
+            }
         }
         if ($production && in_array($privateKey, ['host', 'database', 'username'], true)) {
             return '';
@@ -122,13 +128,14 @@ function ff_build_config(?array $environment = null, ?array $private = null, ?ar
         'mode' => $paymentMode,
         'test_public_key' => trim((string) $read('FF_PAYSTACK_TEST_PUBLIC_KEY', ['paystack', 'test_public_key'], '')),
         'test_secret_key' => trim((string) $read('FF_PAYSTACK_TEST_SECRET_KEY', ['paystack', 'test_secret_key'], '')),
+        'test_webhook_secret' => trim((string) $read('FF_PAYSTACK_TEST_WEBHOOK_SECRET', ['paystack', 'test_webhook_secret'], '')),
         'live_public_key' => trim((string) $read('FF_PAYSTACK_LIVE_PUBLIC_KEY', ['paystack', 'live_public_key'], '')),
         'live_secret_key' => trim((string) $read('FF_PAYSTACK_LIVE_SECRET_KEY', ['paystack', 'live_secret_key'], '')),
     ];
     if (!$production && ($paystack['live_public_key'] !== '' || $paystack['live_secret_key'] !== '')) {
         throw new RuntimeException('Live Paystack credentials are not permitted outside production.');
     }
-    if ($production && ($paystack['test_public_key'] !== '' || $paystack['test_secret_key'] !== '')) {
+    if ($production && ($paystack['test_public_key'] !== '' || $paystack['test_secret_key'] !== '' || $paystack['test_webhook_secret'] !== '')) {
         throw new RuntimeException('Test Paystack credentials are not permitted in production.');
     }
     if ($paystack['enabled']) {

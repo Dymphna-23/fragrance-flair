@@ -23,41 +23,125 @@
   <!-- Shared navigation and footer come from the site layout script. -->
   <div id="site-header">
     <header class="site-header">
-      <nav class="nav-wrap" aria-label="Main navigation"><a class="brand" href="index.html"
-          aria-label="Fragrance Flair home"><img src="img/ff logo white mode.png" alt="" width="42"
-            height="42"><span>FRAGRANCE <b>FLAIR</b></span></a>
-        <div class="nav-search-control"><button class="nav-search-toggle" type="button" aria-label="Search perfumes"
-            aria-expanded="false" aria-controls="nav-search-panel"><i class="ri-search-line"
-              aria-hidden="true"></i><span class="sr-only">Search perfumes</span></button>
-          <form class="nav-search-panel" id="nav-search-panel" action="fine-perfumes.html" method="get" hidden><label
-              class="sr-only" for="nav-search-input">Search perfumes</label><input id="nav-search-input" name="search"
-              type="search" placeholder="Search perfumes…" autocomplete="off"><button type="submit"
-              aria-label="Submit perfume search"><i class="ri-arrow-right-line" aria-hidden="true"></i></button></form>
-        </div><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"
-          aria-label="Open navigation"><i class="ri-menu-3-line" aria-hidden="true"></i></button>
-        <div class="nav-menu" id="site-menu"><a href="index.html" data-nav="home">Home</a><a href="about.html"
-            data-nav="about">About Us</a><a href="products.html" data-nav="products">Our Scents</a><a
-            href="services.html" data-nav="services">What We Offer</a><a href="register.html"
-            data-nav="register">Register</a><a class="nav-cart" href="cart.html" data-nav="cart">Bag <span
-              data-cart-count>0</span></a><a class="nav-contact" href="contact.html" data-nav="contact">Contact Us <i
-              class="ri-arrow-right-up-line" aria-hidden="true"></i></a></div>
+      <nav class="nav-wrap" aria-label="Main navigation">
+        <a class="brand" href="index.html" aria-label="Fragrance Flair home">
+          <img src="img/ff logo white mode.png" alt="" width="42" height="42">
+          <span>FRAGRANCE <b>FLAIR</b></span>
+        </a>
+
+
+        <div class="nav-search-control">
+
+          <button class="nav-search-toggle" type="button" aria-label="Search perfumes"
+            aria-expanded="false" aria-controls="nav-search-panel">
+            <i class="ri-search-line" aria-hidden="true"></i>
+            <span class="sr-only">Search perfumes</span>
+          </button>
+
+          <form class="nav-search-panel" id="nav-search-panel" action="fine-perfumes.html" method="get" hidden>
+            <label class="sr-only" for="nav-search-input">Search perfumes</label>
+              
+              <input id="nav-search-input" name="search" type="search" placeholder="Search perfumes…"
+               autocomplete="off">
+
+               <button type="submit" aria-label="Submit perfume search">
+                <i class="ri-arrow-right-line" aria-hidden="true"></i>
+              </button>
+            
+            </form>
+
+        </div>
+        
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"
+          aria-label="Open navigation">
+          <i class="ri-menu-3-line" aria-hidden="true"></i>
+        </button>
+
+        <div class="nav-menu" id="site-menu">
+          
+          <a href="index.html" data-nav="home">Home</a>
+          <a href="about.html" data-nav="about">About Us</a>
+          <a href="products.html" data-nav="products">Our Scents</a>
+          <a href="services.html" data-nav="services">What We Offer</a>
+          <a href="register.html" data-nav="register">Register</a>
+          <a class="nav-cart" href="cart.html" data-nav="cart">Bag <span data-cart-count>0</span></a>
+          <a class="nav-contact" href="contact.html" data-nav="contact">Contact Us <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+          </a>
+        
+        </div>
+
       </nav>
+
     </header>
+
   </div>
+  <!-- end of site header -->
+
   <main>
+
     <!-- Customer account details and saved delivery addresses are loaded from the PHP session API. -->
     <section class="section-wrap profile-section">
+
       <div class="profile-heading">
+
         <div>
           <p class="eyebrow">YOUR FRAGRANCE FLAIR ACCOUNT</p>
           <h1>My <em>profile.</em></h1>
           <p id="profile-intro">Loading your account…</p>
         </div>
         <button class="button button-outline" id="customer-logout" type="button">Sign out <i
-            class="ri-logout-box-r-line" aria-hidden="true"></i></button>
+            class="ri-logout-box-r-line" aria-hidden="true"></i>
+          </button>
+
       </div>
+
       <div class="profile-alert" id="profile-alert" role="status" hidden></div>
       <div class="profile-account-card" id="profile-account-card"></div>
+
+      <!-- Customer order history is loaded from an owner-scoped PHP endpoint. -->
+      <section class="profile-orders" aria-labelledby="profile-orders-title">
+        <div class="profile-orders-heading">
+          <div>
+            <p class="eyebrow">YOUR PURCHASES</p>
+            <h2 id="profile-orders-title">Order <em>history.</em></h2>
+          </div>
+        </div>
+        <p class="profile-orders-state" id="profile-orders-state" role="status" aria-live="polite">Loading your orders…
+        </p>
+        <div class="profile-order-list" id="profile-orders-list"></div>
+      </section>
+      <!-- Linked enquiries and provider-accepted email replies are customer-visible; CRM notes are excluded. -->
+      <section class="profile-messages" aria-labelledby="profile-messages-title">
+        <div class="profile-orders-heading">
+          <div>
+            <p class="eyebrow">CUSTOMER SUPPORT</p>
+            <h2 id="profile-messages-title">Your <em>messages.</em></h2>
+            <p>Read your enquiry history and replies from Fragrance Flair here. This conversation is read-only; to reply, contact us using the details on our Contact page.</p>
+          </div>
+        </div>
+        <p class="profile-orders-state" id="profile-messages-state" role="status" aria-live="polite">Loading your enquiries…</p>
+        <div class="profile-message-list" id="profile-messages-list"></div>
+        <section class="profile-message-detail" id="profile-message-detail" hidden aria-labelledby="profile-message-detail-title">
+          <div class="profile-message-detail-heading"><h3 id="profile-message-detail-title">Enquiry conversation</h3><button class="profile-close" id="close-message-detail" type="button" aria-label="Close conversation"><i class="ri-close-line" aria-hidden="true"></i></button></div>
+          <div id="profile-message-detail-content"></div>
+        </section>
+      </section>
+      <section class="profile-order-detail" id="profile-order-detail" hidden
+        aria-labelledby="profile-order-detail-title">
+        <div class="profile-order-detail-heading">
+          <h2 id="profile-order-detail-title">Order details</h2>
+          
+          <button class="profile-close" id="close-order-detail" type="button" aria-label="Close order details">
+            <i class="ri-close-line" aria-hidden="true"></i>
+            </button>
+
+        </div>
+
+        <div id="profile-order-detail-content"></div>
+
+      </section>
+
+
       <div class="profile-address-heading">
         <div>
           <p class="eyebrow">DELIVERY INFORMATION</p>

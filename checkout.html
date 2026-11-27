@@ -41,7 +41,7 @@
           <!-- Delivery details are submitted only after the customer has signed in. -->
           <section class="checkout-panel checkout-preview-panel" aria-labelledby="delivery-title">
             <div class="checkout-panel-heading"><span class="checkout-step-number">2</span><div><h2 id="delivery-title">Delivery details</h2><p>Recipient and destination for your order.</p></div></div>
-            <div class="checkout-auth-note"><i class="ri-information-line" aria-hidden="true"></i> Product prices are checked against the current catalogue. Delivery pricing is not configured yet, so Fragrance Flair will communicate the delivery charge and final amount after reviewing your address. Submitting this form only requests a quotation; it is not payment or a confirmed order.</div>
+            <div class="checkout-auth-note"><i class="ri-information-line" aria-hidden="true"></i> Product prices are checked against the current catalogue. Submitting creates your order request and starts a Paystack test payment for the product subtotal only. Delivery pricing remains unconfirmed; Fragrance Flair will communicate the delivery charge and final amount after reviewing your address.</div>
             <form class="checkout-form" id="delivery-form">
               <input type="hidden" name="csrf_token">
               <fieldset class="checkout-fieldset" id="checkout-fieldset" disabled>
@@ -62,18 +62,18 @@
             </form>
           </section>
 
-          <!-- Online payments remain unavailable until the payment provider is configured. -->
+          <!-- Product payment uses Paystack hosted checkout in test mode; delivery remains separate. -->
           <section class="checkout-panel" aria-labelledby="payment-title">
-            <div class="checkout-panel-heading"><span class="checkout-step-number">3</span><div><h2 id="payment-title">Payment</h2><p>Payment becomes available after your final quotation is confirmed.</p></div></div>
-            <label class="payment-option is-unavailable"><input type="radio" name="payment_method" value="card" disabled><span class="payment-option-icon"><i class="ri-bank-card-line" aria-hidden="true"></i></span><span><strong>Card or bank payment</strong><small>Secure online payment gateway — setup pending</small></span><span class="payment-soon">Coming soon</span></label>
-            <p class="payment-preview-note">Payments are not active yet. No card or bank details are collected on this page.</p>
+            <div class="checkout-panel-heading"><span class="checkout-step-number">3</span><div><h2 id="payment-title">Product payment</h2><p>Pay the verified product subtotal through Paystack hosted checkout.</p></div></div>
+            <div class="checkout-auth-note"><i class="ri-shield-check-line" aria-hidden="true"></i> TEST MODE ONLY — no real money is collected. Delivery is separate, remains unpriced here, and will be confirmed by Fragrance Flair.</div>
+            <p class="payment-preview-note">After you submit the order, you will be redirected to Paystack's secure test checkout. Fragrance Flair does not store card numbers or CVV.</p>
           </section>
         </div>
 
         <!-- A bag summary keeps products and the known subtotal visible during checkout. -->
         <aside class="checkout-summary" id="checkout-summary" aria-label="Order summary"></aside>
       </div>
-      <p class="shop-note checkout-status" id="checkout-status" role="status">Sign in to review server-verified prices and request a delivery quotation. No payment is collected here.</p>
+      <p class="shop-note checkout-status" id="checkout-status" role="status">Sign in to review server-verified prices and submit an order request.</p>
     </section>
   </main>
   <div id="site-footer"><footer class="site-footer"><a class="brand footer-brand" href="index.html"><img src="img/ff logo white mode.png" alt="" width="40" height="40"><span>FRAGRANCE <b>FLAIR</b></span></a><p>Fragrance for the moments that matter.</p><div class="footer-links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="products.html">Our Scents</a><a href="fine-perfumes.html">Fine Perfumes</a><a href="cart.html">Shopping Bag</a><a href="services.html">What We Offer</a><a href="contact.html">Contact Us</a></div><div class="footer-bottom"><span>© <span data-current-year>2026</span> Fragrance Flair</span><a href="mailto:fragranceflair88@gmail.com">fragranceflair88@gmail.com</a><a href="tel:+2348137024291">+234 813 702 4291</a></div></footer></div>

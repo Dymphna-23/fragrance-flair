@@ -66,5 +66,5 @@ function refresh_customer_session(array $customer): void
 function safe_customer_return_path(mixed $path): string
 {
     // Only local storefront destinations are allowed, preventing open redirects.
-    return in_array($path, ['checkout.html', 'cart.html', 'profile.html', 'index.html'], true) ? $path : 'checkout.html';
+    return in_array($path, ['checkout.html', 'cart.html', 'profile.html', 'index.html', 'payment-return.html'], true) ? $path : 'checkout.html';
 }

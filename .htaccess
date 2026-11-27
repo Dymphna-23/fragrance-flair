@@ -1,0 +1,2 @@
+# Disable directory listings across the public document root.
+Options -Indexes

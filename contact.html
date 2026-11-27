@@ -66,7 +66,7 @@
                     <h2>Send an enquiry</h2>
                     <p>Send an enquiry or complaint directly to our customer-support queue.</p>
                     <div class="form-notice" id="form-notice" role="status" hidden></div>
-                    <form class="enquiry-form" id="enquiry-form" method="post" action="backend/public/submit_inquiry.php"><input type="hidden" name="csrf_token"><label class="sr-only" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label><label class="form-field">Your name<input name="name"
+                    <form class="enquiry-form" id="enquiry-form" method="post" action="backend/public/submit_inquiry.php"><input type="hidden" name="csrf_token"><div class="sr-only" aria-hidden="true"><label for="ff-contact-check">Leave this field empty</label><input id="ff-contact-check" name="ff_contact_check" type="text" tabindex="-1" autocomplete="new-password" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true"></div><label class="form-field">Your name<input name="name"
                                 autocomplete="name" required maxlength="100" placeholder="Full name"></label><label
                             class="form-field">Email address<input name="email" type="email" autocomplete="email"
                                 required maxlength="190" placeholder="you@example.com"></label><label
