@@ -69,6 +69,9 @@ function decide_product_payment_review(PDO $pdo, int $orderId, array $actor, str
         }
 
         $previous = (string) $order['payment_review_status'];
+        if ($previous === 'pending' && $order['refund_status'] !== 'not_required') {
+            throw new DomainException('The saved review and refund states conflict. An administrator must inspect this order before deciding.');
+        }
         if ($decision === 'approve' || $decision === 'require_refund') {
             if ($previous !== 'pending') throw new PaymentReviewConflict('This review has already been decided or is no longer pending.');
             $new = $decision === 'approve' ? 'approved' : 'refund_required';
