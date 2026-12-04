@@ -155,7 +155,7 @@ function arrow(slide,x,y,w=46,color=C.violet) {
 // 10 — Technology stack.
 {
  const s=base(10,"Technology stack","09  ·  Technology",true,"The application uses a conventional, explainable web stack suited to the school project.");
- const rows=[["INTERFACE","HTML · CSS · JavaScript · Bootstrap 5"],["SERVER","Core PHP · sessions · PDO prepared statements"],["DATA","MySQL / MariaDB · relational tables and order snapshots"],["CUSTOMER EMAIL","Brevo transactional email API for enquiry replies"],["PRODUCT PAYMENT","Paystack integration; real test-mode transaction remains unverified"]];
+ const rows=[["INTERFACE","HTML · CSS · JavaScript · Bootstrap 5"],["SERVER","Core PHP · sessions · PDO prepared statements"],["DATA","MySQL / MariaDB · relational tables and order snapshots"],["CUSTOMER EMAIL","Brevo transactional email integration for enquiry replies; delivery needs provider verification"],["PRODUCT PAYMENT","Paystack server-side product-payment integration; end-to-end test-mode checkout remains pending"]];
  rows.forEach((r,i)=>{const y=228+i*72;text(s,r[0],72,y,208,24,10,C.lilac,{bold:true});rule(s,292,y+10,38,C.violet,2);text(s,r[1],356,y-1,810,44,17,C.cream,{font:SANS});});
  text(s,"Deployment target: InfinityFree. Live hosting verification and final project URL remain to be completed.",72,598,1080,38,12,C.muted);
 }
@@ -169,14 +169,14 @@ function arrow(slide,x,y,w=46,color=C.violet) {
  const groups=[
   {x:64,title:"CUSTOMERS & CATALOGUE",items:[["admin_users","CRM staff and roles"],["customer_categories","Customer segments"],["customers","Customer contact records"],["customer_accounts","Customer sign-in accounts"],["customer_addresses","Saved delivery addresses"],["product_categories","Catalogue groups"],["products","Prices, stock and product details"],["customer_product_interests","Customer/product interests"]]},
   {x:354,title:"SUPPORT & ACTIVITY",items:[["inquiries","Customer enquiries"],["inquiry_responses","Staff email-reply records"],["inquiry_messages","Customer-facing conversation messages"],["inquiry_message_audit","Message send and delivery audit"],["interactions","Logged customer contact"],["follow_ups","Scheduled customer follow-up tasks"]]},
-  {x:644,title:"ORDERS & FULFILMENT",items:[["orders","Order, address and status snapshots"],["order_items","Saved product, quantity and price lines"],["order_status_history","Order transition audit trail"],["order_payment_review_audit","Late-payment review decisions"],["order_delivery_payment_confirmations","Verified delivery-transfer receipts"]]},
-  {x:934,title:"PAYMENT RECORDS",items:[["payment_transactions","Paystack product-payment attempts and verification"],["order_delivery_payment_confirmations","Separate delivery-transfer confirmation"],["order_payment_review_audit","Review and refund decision history"],["orders","Saved subtotal, delivery fee and final total"],["order_items","Historical product and price snapshots"]]},
+  {x:644,title:"ORDERS & FULFILMENT",items:[["orders","Order, address and status snapshots"],["order_items","Saved product, quantity and price lines"],["order_status_history","Order transition audit trail"],["order_payment_review_audit","Late-payment and refund review decisions"]]},
+  {x:934,title:"PAYMENT RECORDS",items:[["payment_transactions","Paystack product-payment attempts and verification"],["order_delivery_payment_confirmations","Separate verified delivery-transfer receipts"]]},
  ];
  for(const group of groups){
   text(s,group.title,group.x,270,270,22,9,C.violet,{bold:true});
   group.items.forEach(([name,purpose],i)=>{const y=301+i*43;text(s,name,group.x,y,270,17,9,C.ink,{bold:true});text(s,purpose,group.x,y+17,270,24,8.2,C.body);});
  }
- text(s,"The database server-wide inventory could not be queried in this session; this is the single database name used by application configuration, not a count of MariaDB system schemas.",64,635,1152,22,8.5,C.body,{italic:true});
+ text(s,"Purpose: one relational store for storefront catalogue, customer CRM, enquiries, orders, payment history and audit records. The database server-wide inventory could not be queried in this session; this is the one name resolved by application configuration.",64,620,1152,34,8.5,C.body,{italic:true});
 }
 // 12 — Editable relationship diagram based on the project's foreign keys and snapshots.
 {
@@ -193,8 +193,7 @@ function arrow(slide,x,y,w=46,color=C.violet) {
  box(s,64,580,1152,56,C.plum3,{stroke:C.plum2,radius:6});
  text(s,"Relationships",82,590,140,22,9,C.lilac,{bold:true});
  text(s,"Customers 1:1 accounts; customers 1:N addresses, orders, enquiries and activity; orders 1:N items, payment attempts and audit events; delivery confirmation is separate.",226,587,960,38,9.4,C.muted);
- // Dashed-free relationship cues: customer-to-support/activity and order-to-finance are documented in the caption above.
- arrow(s,375,484,92,C.violet);arrow(s,801,484,92,C.violet);
+ // Other one-to-many relationships are stated in the diagram caption to avoid implying false links.
 }
 // 13 — Security.
 {
